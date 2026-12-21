@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><style>
+html,body{height:100%;margin:0;overflow:hidden;background:transparent;font:12px system-ui}
+.pill{height:100%;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:999px;background:rgba(8,20,32,.86);border:1px solid rgba(87,214,255,.4);color:#eaf6ff}
+.title{font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style><body><div class="pill"><span id="status">连接中…</span><span class="title" id="title"></span></div><script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  try {
+    await zilux.ready;
+    $('status').textContent = '浮层 OK';
+    const paint = async () => {
+      const state = await zilux.player.getState();
+      $('title').textContent = state.track ? state.track.title : '未在播放';
+    };
+    await paint();
+    window.setInterval(() => void paint().catch(() => {}), 1000);
+  } catch (error) { $('status').textContent = '连接失败'; }
+})();
+</script></body></html>

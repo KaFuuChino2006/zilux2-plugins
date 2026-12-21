@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><style>
+html,body{height:100%;margin:0;overflow:hidden;font:13px system-ui;color:#eaf6ff;background:radial-gradient(900px 500px at 15% 10%,rgba(87,214,255,.4),transparent 62%),radial-gradient(800px 500px at 85% 90%,rgba(255,110,190,.3),transparent 60%),#07131b}
+.wrap{height:100%;display:grid;place-items:center}
+</style><body><div class="wrap"><div id="status">连接中…</div></div><script>
+(async () => {
+  const status = document.getElementById('status');
+  try {
+    const ready = await zilux.ready;
+    status.textContent = '背景已连接 · ' + ready.plugin.id;
+  } catch (error) {
+    status.textContent = '连接失败：' + error.message;
+  }
+})();
+</script></body></html>

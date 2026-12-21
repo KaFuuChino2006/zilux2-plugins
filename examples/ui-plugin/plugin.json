@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 1,
+  "id": "com.example.ui-widget",
+  "name": "界面外壳示例插件",
+  "version": "1.0.0",
+  "author": "Example Studio",
+  "description": "演示 manifest.ui：主题、背景、内容页、设置页与顶部浮层的第三方界面插件。",
+  "license": "MIT",
+  "apiVersion": 1,
+  "runtime": "web",
+  "entry": "index.html",
+  "permissions": ["ui.shell", "player.read", "storage", "ui.toast"],
+  "contributions": ["shell.theme", "shell.background", "shell.overlay", "page", "settings"],
+  "ui": {
+    "theme": {
+      "id": "com.example.ui-widget.theme",
+      "title": "示例极光主题",
+      "priority": 1,
+      "themes": {
+        "dark": { "label": "极光·夜", "tokens": { "--accent": "#57d6ff", "--accent-soft": "rgba(87,214,255,.18)" } },
+        "light": { "label": "极光·昼", "tokens": { "--accent": "#007a8a", "--accent-soft": "rgba(0,122,138,.14)" } }
+      }
+    },
+    "background": { "id": "com.example.ui-widget.bg", "title": "极光背景", "priority": 1, "entry": "background.html" },
+    "overlays": [
+      { "id": "com.example.ui-widget.overlay", "title": "顶部迷你条", "entry": "overlay.html", "placement": "top", "width": "420px", "height": "110px", "priority": 1 }
+    ],
+    "pages": [
+      { "id": "hello", "label": "示例页", "title": "示例页", "iconName": "sparkle", "order": 100, "entry": "page.html" }
+    ],
+    "settings": [
+      { "id": "prefs", "label": "示例设置", "title": "示例设置", "order": 2150, "note": "第三方插件贡献的设置页", "keywords": ["示例", "插件"], "entry": "settings.html" }
+    ]
+  }
+}

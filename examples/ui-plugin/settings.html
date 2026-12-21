@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><style>
+html,body{height:100%;margin:0;overflow:hidden;background:var(--panel,#141821);color:var(--text,#eef);font:14px system-ui}
+.wrap{padding:22px;display:flex;flex-direction:column;gap:12px}
+input{padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:inherit;font:inherit}
+button{align-self:flex-start;border:0;border-radius:999px;padding:8px 16px;background:var(--accent,#57d6ff);color:#062326;font-weight:700;cursor:pointer}
+</style><body><div class="wrap"><h2>示例设置页</h2><p id="status">连接中…</p><input id="note" placeholder="备注"><button id="save">保存</button><span id="saved"></span></div><script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  try {
+    await zilux.ready;
+    $('status').textContent = '设置页已连接';
+    const value = await zilux.storage.get('note');
+    if (typeof value === 'string') $('note').value = value;
+  } catch (error) { $('status').textContent = '连接失败：' + error.message; }
+  $('save').onclick = async () => {
+    await zilux.storage.set('note', $('note').value);
+    $('saved').textContent = '已保存';
+  };
+})();
+</script></body></html>

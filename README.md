@@ -77,7 +77,7 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | `license` |  | 许可证标识，如 `MIT` |
 | `size` |  | `.zplug` 字节数 |
 | `permissions` |  | 需要的权限列表，如 `lyrics.read`、`storage` |
-| `contributions` |  | 贡献类型；当前客户端运行时支持 `panel`（沙箱面板），`effect`/`ui` 为后续版本预留 |
+| `contributions` |  | 贡献类型：`panel`（沙箱面板）、`shell.layout` / `shell.theme` / `shell.background` / `shell.playerbar` / `shell.lyricsPage` / `shell.transitions` / `shell.overlay`（外壳插槽）、`page`（内容页）、`settings`（设置页） |
 | `tags` |  | 搜索标签 |
 
 ## SDK 与权限
@@ -97,12 +97,13 @@ await zilux.ui.toast('来自插件的问候', { type: 'info' });
 
 | 权限 | 对应 SDK 方法 | 说明 |
 | --- | --- | --- |
-| `player.read` | `zilux.player.getState()`；`events.on('trackChanged' / 'playbackStateChanged')` | 读取当前曲目、播放状态、进度与队列 |
+| `player.read` | `zilux.player.getState()`、`zilux.player.getArtwork({ size ≤ 1024 })`；`events.on('trackChanged' / 'playbackStateChanged' / 'transitionState')` | 读取当前曲目、播放状态、进度与队列；封面以 data URL 返回，不暴露回环 token |
 | `player.control` | `zilux.player.play/pause/toggle/next/previous/seek(ms)/setVolume(0..1)` | 控制播放器（不提供队列增删） |
 | `library.read` | `zilux.library.searchTracks(query, { limit ≤ 50, source? })`、`getTrack(id)`；`events.on('queueChanged')` | 只读曲目元数据；返回稳定 id，不暴露本地路径或封面 token |
-| `lyrics.read` | `zilux.lyrics.getCurrent()`、`getLine(timeMs?)` | 读取当前歌词行与指定时间点歌词行 |
+| `lyrics.read` | `zilux.lyrics.getCurrent()`、`getLine(timeMs?)`、`getDoc()` | 读取当前歌词行、指定时间点歌词行或整份歌词文档（最多 2000 行） |
 | `storage` | `zilux.storage.get/set/remove/keys/clear` | 插件独立 JSON 存储：单值 ≤ 32KB、总量 ≤ 1MB |
 | `ui.toast` | `zilux.ui.toast(message, { type: 'info' \| 'error' })` | 应用内纯文本提示 |
+| `ui.shell` | 声明 `manifest.ui` 外壳贡献；`zilux.ui.openLyricsPage()`、`closeLyricsPage()` | 接管/扩展界面外壳、主内容页、设置页与浮层（见下节）；打开/关闭歌词页 |
 | `clipboard.write` | `zilux.clipboard.writeText(text)` | 写入系统剪贴板（只写不读） |
 | `http.fetch` | `zilux.http.fetch(url, { method, headers, body })` | 仅 HTTPS + manifest `httpAllow` 域名；15s 超时、响应 ≤ 2MB、请求体 ≤ 256KB，不携带宿主 Cookie |
 | `files.pick` | `zilux.files.pickText({ accept? })` | 宿主弹系统对话框读取文本文件（≤ 2MB），不返回本地路径 |
@@ -112,6 +113,43 @@ await zilux.ui.toast('来自插件的问候', { type: 'info' });
 | 无 | `zilux.commands.register({ id, title, keywords?, handler })` / `unregister(id)` | 登记命令元数据与处理函数（命令面板入口在后续版本开放） |
 
 错误码：`-32600` 非法请求、`-32601` 方法不存在、`-32602` 参数非法、`-32001` 无权限、`-32002` 限流（默认 50 次/秒）、`-32003` 会话失效、`-32004` 能力暂不可用、`-32005` 超时。事件只推变化点，不推高频播放进度；需要进度请轮询 `player.getState()`。完整示例见 `examples/plugin-package/`（`com.zilux2.sample.hello`）。
+
+## 界面外壳与功能扩展（`manifest.ui`）
+
+声明 `ui.shell` 权限后，`plugin.json` 可增加结构化 `ui` 对象，把插件挂进与内置功能（动态壁纸、桌面胶囊等）相同的外壳插槽。`ui` 里用到的每个槽位必须同时在 `contributions` 里声明对应名字：
+
+```json
+{
+  "permissions": ["ui.shell", "player.read", "storage"],
+  "contributions": ["shell.theme", "shell.layout", "shell.background", "shell.playerbar", "shell.lyricsPage", "shell.transitions", "shell.overlay", "page", "settings"],
+  "ui": {
+    "layout": { "id": "com.example.layout", "title": "紧凑布局", "priority": 10, "label": "紧凑", "regions": ["background", "topbar", "main", "playerbar", "overlays"], "appClass": "my-layout" },
+    "theme": {
+      "id": "com.example.theme", "title": "极光", "priority": 10,
+      "themes": {
+        "dark": { "label": "极光·夜", "tokens": { "--accent": "#00e5ff", "--accent-soft": "rgba(0,229,255,.18)" } },
+        "light": { "label": "极光·昼", "tokens": { "--accent": "#007a8a" } }
+      }
+    },
+    "background": { "id": "com.example.bg", "title": "我的背景", "priority": 10, "entry": "background.html" },
+    "playerbar": { "id": "com.example.playerbar", "title": "我的播放条", "priority": 10, "entry": "playerbar.html" },
+    "lyricsPage": { "id": "com.example.lyrics", "title": "我的歌词页", "priority": 10, "entry": "lyrics.html" },
+    "transitions": { "id": "com.example.transitions", "title": "我的过渡", "priority": 10, "entry": "transitions.html" },
+    "overlays": [{ "id": "com.example.widget", "title": "桌面浮窗", "entry": "overlay.html", "placement": "top", "width": "420px", "height": "120px", "priority": 10, "interactive": true }],
+    "pages": [{ "id": "workbench", "label": "工作台", "title": "工作台", "iconName": "sparkle", "order": 95, "entry": "page.html" }],
+    "settings": [{ "id": "prefs", "label": "我的设置", "title": "我的设置", "order": 2150, "note": "插件设置说明", "keywords": ["我的", "偏好"], "entry": "settings.html" }]
+  }
+}
+```
+
+- 独占插槽（`shell.layout` / `shell.background` / `shell.playerbar` / `shell.lyricsPage` / `shell.transitions`）同一时刻只采纳 priority 最高的启用插件；`theme` 与布局一样按 priority 竞争；`shell.overlay`、`page`、`settings` 可叠加多个。插件停用/卸载后立即回退到内置默认或下一个提供者。
+- `background` / `playerbar` / `lyricsPage` / `transitions` / `pages` / `settings` / `overlays` 的 `entry` 都是相对插件包根目录的 HTML 文件（`..`、绝对路径、查询串会被拒绝）。每个 iframe 与主页面跨源隔离，通过注入的 `window.zilux` + 宿主 Broker 会话运行，页面里同样要 `await zilux.ready`。
+- `shell.theme` 令牌键必须形如 `--name`，值会拒绝 `url(...)`、`expression(...)`、`javascript:`、`@import` 与 `;`/大括号/换行；布局 `appClass` 与页面 `hostClass` 只接受安全类名 token（最多 4 个）。主题令牌按深浅色写入 `:root`，用户自定义控制色仍优先覆盖 `--accent` 系列。
+- `shell.layout.regions` 可选 `background` / `topbar` / `main` / `playerbar` / `overlays` 的任意子集。
+- `shell.overlay` 是 WebView 内的应用浮层（不是宿主原生窗口）；`placement` 支持 `top` / `bottom` / `center` / `left` / `right` / `full`，`width`/`height` 支持 `px` / `vw` / `vh` / `%`；`interactive: false` 时浮层不接收鼠标事件。
+- `shell.transitions` 外部插件接管的是**视觉过渡层**（全屏 iframe，监听 `events.on('transitionState', ({ transitioning, progress }) => …)` 并自行绘制）；音频换手由内核的标准等功率过渡兜底，内置四轨进阶过渡在该插件停用后恢复。
+- 内置功能如「动态壁纸」贡献了 `page` + `settings`，「桌面胶囊」贡献了 `settings`；它们和第三方插件走同一套注册表、启停与回退机制。
+- 各 iframe 的附加 SDK 能力：`zilux.player.getArtwork({ size })` 返回 `{ dataUrl }`（无曲目/失败返回 `null`）、`zilux.lyrics.getDoc()` 返回 `{ lines[] }`、`zilux.ui.openLyricsPage()` / `closeLyricsPage()` 控制整窗歌词页。
 
 ## 本地校验
 
