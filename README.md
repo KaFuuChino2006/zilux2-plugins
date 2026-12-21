@@ -57,7 +57,7 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 
 - `id` 与 `version` 必须和商店索引条目一致；`apiVersion` 目前为 `1`；
 - `entry` 是包内入口 HTML 的相对路径（缺省时依次尝试 `dist/index.html`、`index.html`）；
-- 入口页面会在独立虚拟主机（`https://plugin-<hash>.zilux.invalid/...`）的 sandbox iframe 中打开，可使用普通的本地 HTML/CSS/JS/模块脚本与相对资源；
+- 入口页面会在独立虚拟主机（`https://plugin-<hash>.zilux2.local/...`）的 sandbox iframe 中打开，可使用普通的本地 HTML/CSS/JS/模块脚本与相对资源；
 - 当前版本的面板是纯前端沙箱页面，不会向插件开放播放器/歌词/文件等宿主能力（`permissions` 暂作声明展示）；需要宿主能力的插件 SDK 会在后续版本提供。
 
 ## 条目字段
