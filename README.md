@@ -57,8 +57,9 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 
 - `id`、`version`、`apiVersion` 必须和商店索引条目对应字段完全一致（`apiVersion` 目前只支持 `1`）；`permissions` 与 `contributions` 也必须与索引条目一致（缺省按空数组比较）；
 - `entry` 是包内入口 HTML 的相对路径（最长 100 字符；缺省时依次尝试 `dist/index.html`、`index.html`）；
-- 入口页面会在独立虚拟主机（`https://plugin-<hash>.zilux2.local/...`）的 sandbox iframe 中打开，可使用普通的本地 HTML/CSS/JS/模块脚本与相对资源；与主页面不同源，不能读取主程序 DOM；
-- 当前版本的面板是纯前端沙箱页面，不会向插件开放播放器/歌词/文件等宿主能力；`permissions` 仅作声明展示（后续 SDK 才会实际授予权限）；
+- 入口页面会在独立虚拟主机（`https://plugin-<hash>.zilux2.local/...`）的 sandbox iframe 中打开，可使用普通的本地 HTML/CSS/JS/模块脚本与相对资源；与主页面不同源，不能读取主程序 DOM，也不能直接访问 `window.chrome.webview`；
+- 宿主会向插件页面注入 `window.zilux` SDK；插件只能通过 SDK 调用能力，宿主 Broker 按 manifest `permissions` 逐次校验权限（见下节「SDK 与权限」）；
+- 需要访问公网接口时在 `plugin.json` 里额外声明 `httpAllow`（最多 32 个域名，支持 `api.example.com` 或 `*.example.com`），并声明 `http.fetch` 权限；未列入白名单或回环/内网地址会被拒绝。
 
 ## 条目字段
 
@@ -78,6 +79,39 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | `permissions` |  | 需要的权限列表，如 `lyrics.read`、`storage` |
 | `contributions` |  | 贡献类型；当前客户端运行时支持 `panel`（沙箱面板），`effect`/`ui` 为后续版本预留 |
 | `tags` |  | 搜索标签 |
+
+## SDK 与权限
+
+插件面板打开时，宿主先按已安装 manifest 建立会话，再把 `MessagePort` 交给注入的 `window.zilux`。SDK 会等端口就绪后发送请求（也可以 `await zilux.ready` 等到连接完成）：
+
+```js
+const state = await zilux.player.getState();       // 当前曲目 / 播放状态 / 进度 / 音量
+await zilux.player.toggle();                       // 播放 / 暂停
+await zilux.storage.set('visits', 3);              // 插件独立存储（≤1MB）
+const visits = await zilux.storage.get('visits');
+const sub = await zilux.events.on('trackChanged', ({ track }) => console.log(track?.title));
+await zilux.ui.toast('来自插件的问候', { type: 'info' });
+```
+
+权限必须在 `plugin.json` 的 `permissions` 中声明（并与商店索引条目一致），未声明的方法会返回错误码 `-32001`：
+
+| 权限 | 对应 SDK 方法 | 说明 |
+| --- | --- | --- |
+| `player.read` | `zilux.player.getState()`；`events.on('trackChanged' / 'playbackStateChanged')` | 读取当前曲目、播放状态、进度与队列 |
+| `player.control` | `zilux.player.play/pause/toggle/next/previous/seek(ms)/setVolume(0..1)` | 控制播放器（不提供队列增删） |
+| `library.read` | `zilux.library.searchTracks(query, { limit ≤ 50, source? })`、`getTrack(id)`；`events.on('queueChanged')` | 只读曲目元数据；返回稳定 id，不暴露本地路径或封面 token |
+| `lyrics.read` | `zilux.lyrics.getCurrent()`、`getLine(timeMs?)` | 读取当前歌词行与指定时间点歌词行 |
+| `storage` | `zilux.storage.get/set/remove/keys/clear` | 插件独立 JSON 存储：单值 ≤ 32KB、总量 ≤ 1MB |
+| `ui.toast` | `zilux.ui.toast(message, { type: 'info' \| 'error' })` | 应用内纯文本提示 |
+| `clipboard.write` | `zilux.clipboard.writeText(text)` | 写入系统剪贴板（只写不读） |
+| `http.fetch` | `zilux.http.fetch(url, { method, headers, body })` | 仅 HTTPS + manifest `httpAllow` 域名；15s 超时、响应 ≤ 2MB、请求体 ≤ 256KB，不携带宿主 Cookie |
+| `files.pick` | `zilux.files.pickText({ accept? })` | 宿主弹系统对话框读取文本文件（≤ 2MB），不返回本地路径 |
+| `files.save` | `zilux.files.saveText(suggestedName, text)` | 宿主弹系统对话框保存文本文件（≤ 2MB） |
+| `app.read` | `events.on('fullscreenChanged' / 'outputDeviceChanged' / 'themeChanged')` | 订阅全屏、输出设备、主题变化 |
+| `hotkeys.register` | `zilux.hotkeys.register/unregister` | 当前版本暂未开放，会返回 `-32004` |
+| 无 | `zilux.commands.register({ id, title, keywords?, handler })` / `unregister(id)` | 登记命令元数据与处理函数（命令面板入口在后续版本开放） |
+
+错误码：`-32600` 非法请求、`-32601` 方法不存在、`-32602` 参数非法、`-32001` 无权限、`-32002` 限流（默认 50 次/秒）、`-32003` 会话失效、`-32004` 能力暂不可用、`-32005` 超时。事件只推变化点，不推高频播放进度；需要进度请轮询 `player.getState()`。完整示例见 `examples/plugin-package/`（`com.zilux2.sample.hello`）。
 
 ## 本地校验
 

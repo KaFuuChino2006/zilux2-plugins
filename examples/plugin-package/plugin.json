@@ -2,14 +2,14 @@
   "manifestVersion": 1,
   "id": "com.zilux2.sample.hello",
   "name": "示例插件 · 你好",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Zilux2",
-  "description": "插件商店的官方示例：一个离线运行的沙箱面板，用来演示安装、启用与打开插件。",
+  "description": "插件商店的官方示例：通过 window.zilux SDK 读取播放状态、控制播放、保存备注并订阅宿主事件。",
   "license": "MIT",
   "apiVersion": 1,
   "runtime": "web",
   "entry": "index.html",
-  "permissions": [],
+  "permissions": ["player.read", "player.control", "storage", "ui.toast", "app.read"],
   "contributions": ["panel"],
-  "tags": ["示例", "面板"]
+  "tags": ["示例", "面板", "SDK"]
 }
