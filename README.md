@@ -1,0 +1,58 @@
+# Zilux2 插件仓库
+
+Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 客户端的「插件商店」从这里读取索引，搜索并下载插件。
+
+- 主程序：<https://github.com/KaFuuChino2006/Zilux2>
+- 插件商店索引（客户端读取）：<https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/index.json>
+
+## 仓库结构
+
+| 路径 | 说明 |
+| --- | --- |
+| `index.json` | 插件商店索引，由脚本聚合生成，客户端只读这个文件 |
+| `plugins/<插件 id>.json` | 每个插件一份条目；作者通过 Pull Request 新增或更新自己的文件 |
+| `examples/plugin-entry.json` | 条目示例（不参与聚合） |
+| `schema/index.schema.json` | `index.json` 的 JSON Schema |
+| `scripts/build-index.mjs` | 聚合与校验脚本（Node 20，无第三方依赖） |
+
+## 提交插件
+
+1. 把插件打包成 `.zplug`（ZIP：根目录 `plugin.json` + 入口脚本 + 资源），上传到你自己仓库的 GitHub Release，记录下载地址和文件的 `sha256`。
+2. Fork 本仓库，在 `plugins/` 下新增 `<你的插件 id>.json`（字段参考 `examples/plugin-entry.json`）。
+3. 向 `main` 提 Pull Request；CI 会校验字段、文件名与 `sha256` 格式。
+4. 合并后 CI 自动重新生成 `index.json`，插件商店即可搜到。
+
+要求：
+
+- 插件 id 使用反向域名风格（如 `com.example.lyric-rain`），与文件名一致，全局唯一；
+- 每个条目必须提供确切的 `download` 地址与 `sha256`，客户端下载后会校验摘要；
+- 更新插件：修改同名 JSON 中的 `version`、`download`、`sha256` 并提 PR；
+- 下架插件：删除对应 JSON 或提 Issue；
+- 插件不得包含恶意代码，需遵守主程序许可证与适用法律。
+
+## 条目字段
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | ✓ | 反向域名风格，小写字母、数字、`.`、`-`、`_`，须与文件名一致 |
+| `name` | ✓ | 展示名称 |
+| `version` | ✓ | SemVer，如 `1.0.0` |
+| `author` | ✓ | 作者或团队 |
+| `description` | ✓ | 一句话简介（商店卡片与搜索结果展示） |
+| `download` | ✓ | `.zplug` 的 HTTPS 下载地址 |
+| `sha256` | ✓ | `.zplug` 文件的 SHA-256（64 位小写十六进制） |
+| `apiVersion` | ✓ | 插件 API 版本（当前为 `1`） |
+| `homepage` |  | 项目主页或源码仓库 |
+| `license` |  | 许可证标识，如 `MIT` |
+| `size` |  | `.zplug` 字节数 |
+| `permissions` |  | 需要的权限列表，如 `lyrics.read`、`storage` |
+| `contributions` |  | 贡献类型，如 `effect`（歌词效果）、`ui`（界面） |
+| `tags` |  | 搜索标签 |
+
+## 本地校验
+
+```powershell
+node scripts/build-index.mjs --check
+```
+
+修改 `plugins/` 后运行它可检查格式；不带参数运行会重写 `index.json`。

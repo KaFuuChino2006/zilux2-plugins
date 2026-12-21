@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/schema/index.schema.json",
+  "title": "Zilux2 插件商店索引",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "plugins"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": ["string", "null"], "format": "date-time" },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "version", "author", "description", "apiVersion", "download", "sha256"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
+          "author": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "homepage": { "type": "string", "format": "uri" },
+          "license": { "type": "string" },
+          "apiVersion": { "type": "integer", "minimum": 1 },
+          "permissions": { "type": "array", "items": { "type": "string" } },
+          "contributions": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "download": { "type": "string", "pattern": "^https://" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size": { "type": "integer", "minimum": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

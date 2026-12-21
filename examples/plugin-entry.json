@@ -1,0 +1,16 @@
+{
+  "id": "com.example.lyric-rain",
+  "name": "示例插件",
+  "version": "1.0.0",
+  "author": "example",
+  "description": "一句话介绍这个插件做什么。",
+  "homepage": "https://github.com/example/zilux2-lyric-rain",
+  "license": "MIT",
+  "apiVersion": 1,
+  "permissions": ["lyrics.read", "storage"],
+  "contributions": ["effect"],
+  "tags": ["歌词效果"],
+  "download": "https://github.com/example/zilux2-lyric-rain/releases/download/v1.0.0/lyric-rain-1.0.0.zplug",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "size": 123456
+}
