@@ -11,7 +11,8 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | --- | --- |
 | `index.json` | 插件商店索引，由脚本聚合生成，客户端只读这个文件 |
 | `plugins/<插件 id>.json` | 每个插件一份条目；作者通过 Pull Request 新增或更新自己的文件 |
-| `plugins/com.zilux2.sample.hello.json` | 官方示例插件条目（已发布到 Release） |
+| `plugins/com.zilux2.sample.hello.json` | 官方示例插件条目（`packages/` 中附带 `.zplug` 包） |
+| `packages/` | 可选的插件包存放处；示例插件直接由 raw 地址分发 |
 | `examples/plugin-entry.json` | 条目示例（不参与聚合） |
 | `examples/plugin-package/` | 示例插件的包内文件：`plugin.json` 与面板入口 `index.html` |
 | `schema/index.schema.json` | `index.json` 的 JSON Schema |
@@ -19,7 +20,7 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 
 ## 提交插件
 
-1. 把插件打包成 `.zplug`（ZIP：根目录 `plugin.json` + 面板入口 `index.html` 及资源，格式见下节），上传到你自己仓库的 GitHub Release，记录下载地址和文件的 `sha256`。
+1. 把插件打包成 `.zplug`（ZIP：根目录 `plugin.json` + 面板入口 `index.html` 及资源，格式见下节），上传到 GitHub Release（或随本仓库 `packages/` 一起提交），记录 HTTPS 下载地址和文件的 `sha256`。
 2. Fork 本仓库，在 `plugins/` 下新增 `<你的插件 id>.json`（字段参考 `examples/plugin-entry.json`）。
 3. 向 `main` 提 Pull Request；CI 会校验字段、文件名与 `sha256` 格式。
 4. 合并后 CI 自动重新生成 `index.json`，插件商店即可搜到。
