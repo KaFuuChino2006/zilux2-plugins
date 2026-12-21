@@ -11,24 +11,53 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | --- | --- |
 | `index.json` | 插件商店索引，由脚本聚合生成，客户端只读这个文件 |
 | `plugins/<插件 id>.json` | 每个插件一份条目；作者通过 Pull Request 新增或更新自己的文件 |
+| `plugins/com.zilux2.sample.hello.json` | 官方示例插件条目（已发布到 Release） |
 | `examples/plugin-entry.json` | 条目示例（不参与聚合） |
+| `examples/plugin-package/` | 示例插件的包内文件：`plugin.json` 与面板入口 `index.html` |
 | `schema/index.schema.json` | `index.json` 的 JSON Schema |
 | `scripts/build-index.mjs` | 聚合与校验脚本（Node 20，无第三方依赖） |
 
 ## 提交插件
 
-1. 把插件打包成 `.zplug`（ZIP：根目录 `plugin.json` + 入口脚本 + 资源），上传到你自己仓库的 GitHub Release，记录下载地址和文件的 `sha256`。
+1. 把插件打包成 `.zplug`（ZIP：根目录 `plugin.json` + 面板入口 `index.html` 及资源，格式见下节），上传到你自己仓库的 GitHub Release，记录下载地址和文件的 `sha256`。
 2. Fork 本仓库，在 `plugins/` 下新增 `<你的插件 id>.json`（字段参考 `examples/plugin-entry.json`）。
 3. 向 `main` 提 Pull Request；CI 会校验字段、文件名与 `sha256` 格式。
 4. 合并后 CI 自动重新生成 `index.json`，插件商店即可搜到。
 
 要求：
 
-- 插件 id 使用反向域名风格（如 `com.example.lyric-rain`），与文件名一致，全局唯一；
+- 插件 id 使用反向域名风格（如 `com.example.lyric-rain`），与文件名一致，全局唯一；`zilux2.` 前缀保留给内置插件；
 - 每个条目必须提供确切的 `download` 地址与 `sha256`，客户端下载后会校验摘要；
 - 更新插件：修改同名 JSON 中的 `version`、`download`、`sha256` 并提 PR；
 - 下架插件：删除对应 JSON 或提 Issue；
 - 插件不得包含恶意代码，需遵守主程序许可证与适用法律。
+
+## 插件包格式（`.zplug`）
+
+`.zplug` 是一个 ZIP 压缩包（上限 20 MB；解压后 ≤ 10 MB、≤ 500 个文件、单文件 ≤ 5 MB），禁
+止符号链接与 `..`/绝对路径。包根目录必须包含 `plugin.json`（也兼容 `manifest.json`）：
+
+```json
+{
+  "manifestVersion": 1,
+  "id": "com.example.hello",
+  "name": "示例插件",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "一句话介绍。",
+  "license": "MIT",
+  "apiVersion": 1,
+  "runtime": "web",
+  "entry": "index.html",
+  "permissions": [],
+  "contributions": ["panel"]
+}
+```
+
+- `id` 与 `version` 必须和商店索引条目一致；`apiVersion` 目前为 `1`；
+- `entry` 是包内入口 HTML 的相对路径（缺省时依次尝试 `dist/index.html`、`index.html`）；
+- 入口页面会在独立虚拟主机（`https://plugin-<hash>.zilux.invalid/...`）的 sandbox iframe 中打开，可使用普通的本地 HTML/CSS/JS/模块脚本与相对资源；
+- 当前版本的面板是纯前端沙箱页面，不会向插件开放播放器/歌词/文件等宿主能力（`permissions` 暂作声明展示）；需要宿主能力的插件 SDK 会在后续版本提供。
 
 ## 条目字段
 
@@ -46,7 +75,7 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | `license` |  | 许可证标识，如 `MIT` |
 | `size` |  | `.zplug` 字节数 |
 | `permissions` |  | 需要的权限列表，如 `lyrics.read`、`storage` |
-| `contributions` |  | 贡献类型，如 `effect`（歌词效果）、`ui`（界面） |
+| `contributions` |  | 贡献类型，如 `panel`（沙箱面板）、`effect`（歌词效果）、`ui`（界面） |
 | `tags` |  | 搜索标签 |
 
 ## 本地校验

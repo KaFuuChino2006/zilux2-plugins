@@ -1,5 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "plugins": []
+  "updatedAt": "2026-12-21T22:29:00.109Z",
+  "plugins": [
+    {
+      "id": "com.zilux2.sample.hello",
+      "name": "示例插件 · 你好",
+      "version": "1.0.0",
+      "author": "Zilux2",
+      "description": "插件商店的官方示例：一个离线运行的沙箱面板，用来演示安装、启用与打开插件。",
+      "homepage": "https://github.com/KaFuuChino2006/zilux2-plugins",
+      "license": "MIT",
+      "apiVersion": 1,
+      "permissions": [],
+      "contributions": [
+        "panel"
+      ],
+      "tags": [
+        "示例",
+        "面板"
+      ],
+      "download": "https://github.com/KaFuuChino2006/zilux2-plugins/releases/download/v1.0.0/zilux2-sample-hello-1.0.0.zplug",
+      "sha256": "3116a7dc12a08b82c1d0405c33313e2d4a3067314673655e5e67fc928ad77703",
+      "size": 2567
+    }
+  ]
 }

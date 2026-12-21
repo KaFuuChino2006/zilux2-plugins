@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 1,
+  "id": "com.zilux2.sample.hello",
+  "name": "示例插件 · 你好",
+  "version": "1.0.0",
+  "author": "Zilux2",
+  "description": "插件商店的官方示例：一个离线运行的沙箱面板，用来演示安装、启用与打开插件。",
+  "license": "MIT",
+  "apiVersion": 1,
+  "runtime": "web",
+  "entry": "index.html",
+  "permissions": [],
+  "contributions": ["panel"],
+  "tags": ["示例", "面板"]
+}

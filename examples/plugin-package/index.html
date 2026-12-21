@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>示例插件 · 你好</title>
+<style>
+  :root { color-scheme: dark light; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center; padding: 28px;
+    font: 14px/1.6 "Zilux2 Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: #eef1f6;
+    background:
+      radial-gradient(900px 480px at 12% 0%, rgba(124, 172, 255, .28), transparent 62%),
+      radial-gradient(760px 520px at 100% 100%, rgba(255, 155, 196, .24), transparent 60%),
+      #0d1017;
+  }
+  @media (prefers-color-scheme: light) {
+    body { color: #1b1f2a; background:
+      radial-gradient(900px 480px at 12% 0%, rgba(90, 130, 255, .2), transparent 62%),
+      radial-gradient(760px 520px at 100% 100%, rgba(255, 130, 180, .2), transparent 60%),
+      #f5f7fb; }
+    .card { background: rgba(255,255,255,.72) !important; border-color: rgba(30,40,70,.12) !important; box-shadow: 0 24px 60px rgba(30,40,70,.16) !important; }
+    .sub, .hint { color: #566074 !important; }
+    .panel { background: rgba(255,255,255,.62) !important; border-color: rgba(30,40,70,.1) !important; }
+    .stat { background: rgba(30,40,70,.05) !important; }
+  }
+  .card {
+    width: min(620px, 100%);
+    padding: 30px 32px 26px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 24px;
+    background: rgba(20, 24, 34, .72);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    backdrop-filter: blur(18px);
+  }
+  .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9bb7ff; margin-bottom: 10px; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; letter-spacing: -.02em; }
+  .sub { margin: 0 0 22px; color: #9aa4b6; }
+  .panel { border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; background: rgba(255,255,255,.04); }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.06); min-width: 112px; }
+  .stat b { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 11px; opacity: .65; }
+  button {
+    border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 600;
+    color: #0b1220; background: linear-gradient(135deg, #b9d2ff, #ffc7de); cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: scale(.97); }
+  .hint { margin: 18px 0 0; font-size: 12px; color: #8f99ab; }
+  #pulse { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #7bdca4; box-shadow: 0 0 0 0 rgba(123,220,164,.5); animation: pulse 1.8s infinite; vertical-align: 1px; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(123,220,164,0); } 100% { box-shadow: 0 0 0 0 rgba(123,220,164,0); } }
+  @media (prefers-reduced-motion: reduce) { #pulse { animation: none; } button { transition: none; } }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Zilux2 Plugin · Sample</div>
+    <h1>你好，插件已经跑起来了</h1>
+    <p class="sub">这是从插件商店安装的示例插件，页面运行在独立的沙箱 iframe 里，与主界面不同源，也没有宿主权限。</p>
+    <div class="panel">
+      <div class="row">
+        <div class="stat"><b id="count">0</b><span>点击次数</span></div>
+        <div class="stat"><b id="time">--:--:--</b><span>本地时间</span></div>
+        <button id="tap" type="button">点一下试试</button>
+      </div>
+      <p class="hint"><span id="pulse"></span>不联网、不读写主程序数据。插件启停与卸载都可以在「设置 → 插件」里完成。</p>
+    </div>
+  </main>
+  <script>
+    let taps = 0;
+    const count = document.getElementById('count');
+    document.getElementById('tap').addEventListener('click', () => {
+      taps += 1;
+      count.textContent = String(taps);
+      count.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
+    });
+    const tick = () => { document.getElementById('time').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false }); };
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
