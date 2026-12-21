@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 聚合 plugins/<id>.json 为插件商店索引 index.json。
 // 用法：node scripts/build-index.mjs [--check]
-//   --check  只校验不写文件（Pull Request / 本地检查用）
+//   --check  只校验不写文件（本地 / 可选 CI 检查用）
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +9,11 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const checkOnly = process.argv.includes('--check');
 const ID = /^[a-z0-9][a-z0-9._-]*$/;
-const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const SHA256 = /^[0-9a-f]{64}$/;
+const HTTPS_URL = /^https:\/\/\S+$/i;
+const HTTP_URL = /^https?:\/\/\S+$/i;
+const MAX_PACKAGE_SIZE = 20 * 1024 * 1024;
 const REQUIRED = ['id', 'name', 'version', 'author', 'description', 'apiVersion', 'download', 'sha256'];
 const ALLOWED = new Set([
   ...REQUIRED, 'homepage', 'license', 'size', 'permissions', 'contributions', 'tags',
@@ -19,6 +22,20 @@ const ALLOWED = new Set([
 const errors = [];
 function fail(file, message) {
   errors.push(`${file}: ${message}`);
+}
+
+function isBoundedText(value, max) {
+  return typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[\r\n]/.test(value);
+}
+
+function checkStringList(entry, key, file) {
+  const value = entry[key];
+  if (value === undefined) return;
+  if (!Array.isArray(value) || value.length > 32) {
+    fail(file, `${key} 必须是最多 32 项的字符串数组`);
+    return;
+  }
+  if (value.some((item) => !isBoundedText(item, 64))) fail(file, `${key} 含有非法项`);
 }
 
 const dir = join(root, 'plugins');
@@ -37,31 +54,48 @@ for (const file of files) {
     fail(`plugins/${file}`, '条目必须是 JSON 对象');
     continue;
   }
-  for (const key of REQUIRED) {
-    if (entry[key] === undefined || entry[key] === null || entry[key] === '') fail(`plugins/${file}`, `缺少必填字段 ${key}`);
-  }
   for (const key of Object.keys(entry)) {
     if (!ALLOWED.has(key)) fail(`plugins/${file}`, `未知字段 ${key}`);
   }
-  if (typeof entry.id === 'string') {
-    if (!ID.test(entry.id)) fail(`plugins/${file}`, `id 非法：${entry.id}`);
+
+  if (typeof entry.id !== 'string' || !entry.id.trim()) {
+    fail(`plugins/${file}`, '缺少必填字段 id');
+  } else {
+    if (entry.id.length > 48 || !ID.test(entry.id) || entry.id.endsWith('.') || entry.id.includes('..')) {
+      fail(`plugins/${file}`, `id 非法：${entry.id}`);
+    }
+    if (entry.id.startsWith('zilux2.')) fail(`plugins/${file}`, 'id 前缀 zilux2. 保留给内置插件');
     if (`${entry.id}.json` !== file) fail(`plugins/${file}`, `文件名必须与 id 一致（应为 ${entry.id}.json）`);
   }
-  if (typeof entry.version === 'string' && !SEMVER.test(entry.version)) fail(`plugins/${file}`, `version 须为 SemVer：${entry.version}`);
-  if (entry.apiVersion !== undefined && (!Number.isInteger(entry.apiVersion) || entry.apiVersion < 1)) {
+  if (!isBoundedText(entry.name, 120)) fail(`plugins/${file}`, 'name 缺失或过长');
+  if (!isBoundedText(entry.version, 32)) {
+    fail(`plugins/${file}`, 'version 缺失或过长');
+  } else if (!SEMVER.test(entry.version) || entry.version.endsWith('.')) {
+    fail(`plugins/${file}`, `version 须为 SemVer：${entry.version}`);
+  }
+  if (!isBoundedText(entry.author, 80)) fail(`plugins/${file}`, 'author 缺失或过长');
+  if (!isBoundedText(entry.description, 2000)) fail(`plugins/${file}`, 'description 缺失或过长');
+  if (!Number.isInteger(entry.apiVersion) || entry.apiVersion < 1) {
     fail(`plugins/${file}`, 'apiVersion 必须是正整数');
   }
-  if (typeof entry.download === 'string' && !/^https:\/\//.test(entry.download)) fail(`plugins/${file}`, 'download 必须是 https 地址');
-  if (typeof entry.sha256 === 'string' && !SHA256.test(entry.sha256)) fail(`plugins/${file}`, 'sha256 必须是 64 位小写十六进制');
-  for (const key of ['permissions', 'contributions', 'tags']) {
-    if (entry[key] !== undefined && (!Array.isArray(entry[key]) || entry[key].some((item) => typeof item !== 'string'))) {
-      fail(`plugins/${file}`, `${key} 必须是字符串数组`);
-    }
+  if (typeof entry.download !== 'string' || entry.download.length > 2000 || !HTTPS_URL.test(entry.download)) {
+    fail(`plugins/${file}`, 'download 必须是 https 地址');
   }
-  if (entry.homepage !== undefined && (typeof entry.homepage !== 'string' || !/^https?:\/\//.test(entry.homepage))) {
+  if (typeof entry.sha256 !== 'string' || !SHA256.test(entry.sha256)) {
+    fail(`plugins/${file}`, 'sha256 必须是 64 位小写十六进制');
+  }
+  if (entry.homepage !== undefined && (typeof entry.homepage !== 'string' || entry.homepage.length > 500 || !HTTP_URL.test(entry.homepage))) {
     fail(`plugins/${file}`, 'homepage 必须是 http(s) 地址');
   }
-  if (entry.size !== undefined && (!Number.isInteger(entry.size) || entry.size < 1)) fail(`plugins/${file}`, 'size 必须是正整数');
+  if (entry.license !== undefined && !isBoundedText(entry.license, 64)) {
+    fail(`plugins/${file}`, 'license 必须是非空字符串');
+  }
+  checkStringList(entry, 'permissions', `plugins/${file}`);
+  checkStringList(entry, 'contributions', `plugins/${file}`);
+  checkStringList(entry, 'tags', `plugins/${file}`);
+  if (entry.size !== undefined && (!Number.isInteger(entry.size) || entry.size < 1 || entry.size > MAX_PACKAGE_SIZE)) {
+    fail(`plugins/${file}`, 'size 必须是合法正整数');
+  }
   plugins.push(entry);
 }
 
@@ -76,9 +110,8 @@ const output = JSON.stringify(index, null, 2) + '\n';
 const target = join(root, 'index.json');
 
 if (checkOnly) {
-  const current = readFileSync(target, 'utf8');
-  const actual = JSON.parse(current);
-  if (JSON.stringify(actual.plugins) !== JSON.stringify(plugins)) {
+  const current = JSON.parse(readFileSync(target, 'utf8'));
+  if (JSON.stringify(current.plugins) !== JSON.stringify(plugins)) {
     console.error('plugins/ 与 index.json 不一致：请运行 node scripts/build-index.mjs 后一并提交。');
     process.exit(1);
   }
