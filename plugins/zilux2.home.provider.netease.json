@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.provider.netease",
+  "name": "网易云推荐",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取网易云推荐与热门歌单，点开歌单即可播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.provider:netease"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "provider",
+    "netease"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.provider.netease-2.2.0.zplug",
+  "sha256": "9bc97d7604677cb63ac0f04e366e4ab862f2d4fb79059f34544a1622dc2290fe",
+  "size": 20536
+}

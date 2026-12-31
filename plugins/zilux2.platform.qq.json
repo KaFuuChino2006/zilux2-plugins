@@ -1,0 +1,28 @@
+{
+  "id": "zilux2.platform.qq",
+  "name": "QQ 音乐平台",
+  "version": "1.5.0",
+  "author": "Zilux2",
+  "description": "QQ 音乐平台插件：声明登录方式与收藏、歌单、每日推荐、猜你喜欢等平台接口，账号凭据由宿主隔离保存。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.login",
+    "platform.api",
+    "platform.provide",
+    "platform.call"
+  ],
+  "contributions": [
+    "platform.login.qq",
+    "platform.api.qq"
+  ],
+  "tags": [
+    "platform",
+    "music",
+    "qq"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.qq-1.5.0.zplug",
+  "sha256": "f2bfa278566bfef4e8486aa3430d27abe2fbc31cbfe86dd35de30cd1eed76f23",
+  "size": 6706
+}

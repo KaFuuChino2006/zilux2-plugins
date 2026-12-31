@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.playlists.recommend",
+  "name": "每日推荐歌单",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：聚合多平台每日推荐歌单，点开即可播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.playlistGroup:recommend"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "playlists",
+    "multi"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.recommend-2.2.0.zplug",
+  "sha256": "d495033691bd9ef6af3d6d4a55b6c8cf535eed478b28a454dbeb9888627c8888",
+  "size": 20513
+}

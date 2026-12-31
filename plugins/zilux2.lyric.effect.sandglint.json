@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.sandglint",
+  "name": "歌词效果 · 流麻闪粉",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "歌词随歌声逐词浮现，唱完后化成彩色闪粉，随颜料缓缓流动。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.sandglint"
+  ],
+  "tags": [
+    "歌词效果",
+    "流麻闪粉",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.sandglint-1.2.0.zplug",
+  "sha256": "b3b1d8cc63ca14d9affdaf0c681266df64e05c4e64b8b0847772f5add72aa3f9",
+  "size": 4479
+}

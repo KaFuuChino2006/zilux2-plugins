@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.liked.soda",
+  "name": "汽水收藏",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取汽水音乐「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.collection:soda"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "liked",
+    "soda"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.soda-2.2.0.zplug",
+  "sha256": "0b0b3a73212fe5fa88d1ffe329eed9d32a7ec571eaf20889925b6023db041dcb",
+  "size": 20517
+}

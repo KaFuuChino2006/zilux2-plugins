@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.vinyl",
+  "name": "歌词效果 · 唱片",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "暖褐聆听室 + 33⅓ 转黑胶 + 黄铜唱臂：歌词压在唱片下方逐词点亮，暂停时唱片渐停、唱臂抬起；到「快捷设置 → 唱片设置」可细调盘面、唱臂与歌词样式（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.vinyl"
+  ],
+  "tags": [
+    "歌词效果",
+    "唱片",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.vinyl-1.2.0.zplug",
+  "sha256": "7a04557102c2aa65c7774eaca3e28193ba10d80a5207320585da06e6c6872989",
+  "size": 21074
+}

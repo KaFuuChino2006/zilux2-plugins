@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.zhaixing",
+  "name": "歌词效果 · 摘星",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "从银心涌出的星尘沿旋臂聚成歌词。拖动环视，滚轮缩放，右键拖动平移，双击复位。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.zhaixing"
+  ],
+  "tags": [
+    "歌词效果",
+    "摘星",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.zhaixing-1.2.0.zplug",
+  "sha256": "4914b1e602c36d657308ff76b4b1de78654e876aba6147808dd669106bc9e505",
+  "size": 2862
+}

@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.liked.netease",
+  "name": "网易云收藏",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取网易云「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.collection:netease"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "liked",
+    "netease"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.netease-2.2.0.zplug",
+  "sha256": "31794d81e91cf29b2316bc809545aff5b9cf984f13e2f5c052d8e8c7b31dbb25",
+  "size": 20523
+}

@@ -1,0 +1,27 @@
+{
+  "id": "zilux2.platform.local",
+  "name": "本地曲库平台",
+  "version": "1.5.0",
+  "author": "Zilux2",
+  "description": "本地曲库平台插件：无需登录，声明本机与各平台合并后的最近播放接口，供首页「最近播放」磁贴调用。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.login",
+    "platform.api",
+    "platform.provide"
+  ],
+  "contributions": [
+    "platform.login.local",
+    "platform.api.local"
+  ],
+  "tags": [
+    "platform",
+    "music",
+    "local"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.local-1.5.0.zplug",
+  "sha256": "8b3ebb6b92b85a6e27a008f8f8545d3500b88b9f57a1feec2c380b7dac7ebe97",
+  "size": 1280
+}

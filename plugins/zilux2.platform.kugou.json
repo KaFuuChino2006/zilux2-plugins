@@ -1,0 +1,28 @@
+{
+  "id": "zilux2.platform.kugou",
+  "name": "酷狗音乐平台",
+  "version": "1.5.0",
+  "author": "Zilux2",
+  "description": "酷狗音乐平台插件：声明登录方式与收藏、歌单、每日推荐、最近播放等平台接口，账号凭据由宿主隔离保存。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.login",
+    "platform.api",
+    "platform.provide",
+    "platform.call"
+  ],
+  "contributions": [
+    "platform.login.kugou",
+    "platform.api.kugou"
+  ],
+  "tags": [
+    "platform",
+    "music",
+    "kugou"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.kugou-1.5.0.zplug",
+  "sha256": "b70da470e71b1cebf681e46ae252aedd07ba634d24e17e1b482b01ac61842b8c",
+  "size": 6836
+}

@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.provider.kugou",
+  "name": "酷狗推荐",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取酷狗推荐与热门歌单，点开歌单即可播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.provider:kugou"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "provider",
+    "kugou"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.provider.kugou-2.2.0.zplug",
+  "sha256": "a3d2751c013f807b9968c5f6458b322785fe498ff25fcf5d88c0df7f144cc174",
+  "size": 20519
+}

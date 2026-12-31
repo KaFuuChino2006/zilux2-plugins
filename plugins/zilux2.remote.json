@@ -1,0 +1,25 @@
+{
+  "id": "zilux2.remote",
+  "name": "手机遥控",
+  "version": "1.0.0",
+  "author": "Zilux2",
+  "description": "用同一局域网里的手机浏览器控制播放、队列、搜索与歌词；插件自带「设置 → 手机遥控」页（开关、控制链接、端口与运行状态），停用或卸载后宿主立即停止监听。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "feature.remote",
+    "plugin.settings"
+  ],
+  "contributions": [
+    "feature.remote"
+  ],
+  "tags": [
+    "遥控",
+    "手机",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.remote-1.0.0.zplug",
+  "sha256": "78f2f906e3285fb7ec3d078628e94962a8177a9bf278baf1db5434cd3dc450bd",
+  "size": 2707
+}

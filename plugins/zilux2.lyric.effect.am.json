@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.am",
+  "name": "歌词效果 · AM样式",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "仿 Apple Music：左侧大封面、左对齐大字歌词、当前行弹簧放大、上下句虚化；逐词擦亮，当前词轻微上浮（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.am"
+  ],
+  "tags": [
+    "歌词效果",
+    "AM样式",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.am-1.2.0.zplug",
+  "sha256": "0bac7e4cb03a38133ecf7527c268c75b45b1f4c4eca64b72ac36cf7df376c82d",
+  "size": 27809
+}

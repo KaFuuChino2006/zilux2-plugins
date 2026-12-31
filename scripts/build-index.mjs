@@ -3,6 +3,8 @@
 // 用法：node scripts/build-index.mjs [--check]
 //   --check  只校验不写文件（本地 / 可选 CI 检查用）
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,6 +20,9 @@ const REQUIRED = ['id', 'name', 'version', 'author', 'description', 'apiVersion'
 const ALLOWED = new Set([
   ...REQUIRED, 'homepage', 'license', 'size', 'permissions', 'contributions', 'tags',
 ]);
+const OFFICIAL_PREFIX = 'https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/';
+// 官方插件使用保留命名空间；只允许随程序分发的官方类别，且包必须提交在本仓库 packages/。
+const OFFICIAL_ID = /^zilux2\.(?:(?:lyric\.effect|platform|home)\.[a-z0-9][a-z0-9._-]*|airplay|desktop\.capsule|remote|wallpaper)$/;
 
 const errors = [];
 function fail(file, message) {
@@ -64,7 +69,9 @@ for (const file of files) {
     if (entry.id.length > 48 || !ID.test(entry.id) || entry.id.endsWith('.') || entry.id.includes('..')) {
       fail(`plugins/${file}`, `id 非法：${entry.id}`);
     }
-    if (entry.id.startsWith('zilux2.')) fail(`plugins/${file}`, 'id 前缀 zilux2. 保留给内置插件');
+    if (entry.id.startsWith('zilux2.') && !OFFICIAL_ID.test(entry.id)) {
+      fail(`plugins/${file}`, `zilux2.* 仅允许官方歌词、平台、首页与功能插件：${entry.id}`);
+    }
     if (`${entry.id}.json` !== file) fail(`plugins/${file}`, `文件名必须与 id 一致（应为 ${entry.id}.json）`);
   }
   if (!isBoundedText(entry.name, 120)) fail(`plugins/${file}`, 'name 缺失或过长');
@@ -83,6 +90,25 @@ for (const file of files) {
   }
   if (typeof entry.sha256 !== 'string' || !SHA256.test(entry.sha256)) {
     fail(`plugins/${file}`, 'sha256 必须是 64 位小写十六进制');
+  }
+  if (typeof entry.id === 'string' && entry.id.startsWith('zilux2.')) {
+    const filename = `${entry.id}-${entry.version}.zplug`;
+    const expectedDownload = `${OFFICIAL_PREFIX}${filename}`;
+    if (entry.download !== expectedDownload) {
+      fail(`plugins/${file}`, `官方插件只能从官方仓库 ${filename} 下载`);
+    } else {
+      const packagePath = join(root, 'packages', filename);
+      if (!existsSync(packagePath)) {
+        fail(`plugins/${file}`, `缺少官方包 packages/${filename}`);
+      } else {
+        const bytes = readFileSync(packagePath);
+        if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+          fail(`plugins/${file}`, 'sha256 与 packages/ 中的实际文件不一致');
+        }
+        if (entry.size !== bytes.length) fail(`plugins/${file}`, `size 应为 ${bytes.length}`);
+        if (statSync(packagePath).size > MAX_PACKAGE_SIZE) fail(`plugins/${file}`, '官方插件包超过 20 MB');
+      }
+    }
   }
   if (entry.homepage !== undefined && (typeof entry.homepage !== 'string' || entry.homepage.length > 500 || !HTTP_URL.test(entry.homepage))) {
     fail(`plugins/${file}`, 'homepage 必须是 http(s) 地址');

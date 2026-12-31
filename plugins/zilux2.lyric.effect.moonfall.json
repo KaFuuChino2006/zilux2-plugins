@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.moonfall",
+  "name": "歌词效果 · 月落星阶",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "沿螺旋金阶向前推进或向后拉远，月相渐变，歌词随阶梯起伏。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.moonfall"
+  ],
+  "tags": [
+    "歌词效果",
+    "月落星阶",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.moonfall-1.2.0.zplug",
+  "sha256": "925b0e93fa638395ba7d8355479e07124c1910da091763ed1ab7914395215d50",
+  "size": 3685
+}

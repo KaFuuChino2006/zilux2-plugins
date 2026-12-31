@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.playlists.netease",
+  "name": "网易云热门歌单",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取网易云热门歌单，点开即可播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.playlistGroup:netease"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "playlists",
+    "netease"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.netease-2.2.0.zplug",
+  "sha256": "5ea04bf995013dc1c23353427d0053bf84bfe195187844cb3cb203ec286544c1",
+  "size": 20507
+}

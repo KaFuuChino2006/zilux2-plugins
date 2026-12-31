@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T23:05:06.622Z",
+  "updatedAt": "2026-12-31T01:16:58.299Z",
   "plugins": [
     {
       "id": "com.zilux2.sample.hello",
@@ -29,6 +29,1091 @@
       "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/com.zilux2.sample.hello-1.1.0.zplug",
       "sha256": "c846cbc6d6c3fe1acc21fa25226297e44292e3ee4886271932d9cab3815d30a7",
       "size": 4987
+    },
+    {
+      "id": "zilux2.airplay",
+      "name": "投送（AirPlay）",
+      "version": "1.0.0",
+      "author": "Zilux2",
+      "description": "把本软件的声音投送到局域网里的 AirPlay / HomePod / Apple TV 设备；支持多设备同时投送、音量、配对码与延迟调节。插件自带导航栏入口与快捷设置页签，停用或卸载后入口消失、宿主断开投送。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "feature.airplay",
+        "ui.rail",
+        "ui.quick"
+      ],
+      "contributions": [
+        "feature.airplay",
+        "ui.rail.airplay",
+        "ui.quick.airplay"
+      ],
+      "tags": [
+        "投送",
+        "AirPlay",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.airplay-1.0.0.zplug",
+      "sha256": "6ed72c1d84688c2444d208f475859f89e2c0bed976b8a77490ac3ccb164c9513",
+      "size": 8887
+    },
+    {
+      "id": "zilux2.desktop.capsule",
+      "name": "桌面胶囊",
+      "version": "2.0.0",
+      "author": "Zilux2",
+      "description": "桌面灵动胶囊（OSD）：切歌、歌词、频谱、应用/系统音量与输出切换反馈。「设置 → 桌面胶囊」页由本插件提供，停用或卸载后胶囊立即收起并恢复系统原生音量键。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "desktop.capsule",
+        "plugin.settings"
+      ],
+      "contributions": [
+        "desktop.capsule"
+      ],
+      "tags": [
+        "desktop",
+        "capsule",
+        "osd",
+        "official"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.desktop.capsule-2.0.0.zplug",
+      "sha256": "8651ed001f39a4d23d48995050113dbf12e370d6d91607f096c11913c2488a26",
+      "size": 3575
+    },
+    {
+      "id": "zilux2.home.liked.kugou",
+      "name": "酷狗收藏",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取酷狗音乐「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.collection:kugou"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "liked",
+        "kugou"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.kugou-2.2.0.zplug",
+      "sha256": "bbb8b20154438baa61e4516a4cecc8bd6acb525d56dd2d7d71cc7d9e1811360b",
+      "size": 20525
+    },
+    {
+      "id": "zilux2.home.liked.netease",
+      "name": "网易云收藏",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取网易云「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.collection:netease"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "liked",
+        "netease"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.netease-2.2.0.zplug",
+      "sha256": "31794d81e91cf29b2316bc809545aff5b9cf984f13e2f5c052d8e8c7b31dbb25",
+      "size": 20523
+    },
+    {
+      "id": "zilux2.home.liked.qq",
+      "name": "QQ 音乐收藏",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取 QQ 音乐「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.collection:qq"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "liked",
+        "qq"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.qq-2.2.0.zplug",
+      "sha256": "71458ceba2b86679ddd5c911a8aba019c72a0275e9d0f1b3582446c97cec950e",
+      "size": 20512
+    },
+    {
+      "id": "zilux2.home.liked.soda",
+      "name": "汽水收藏",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取汽水音乐「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.collection:soda"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "liked",
+        "soda"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.soda-2.2.0.zplug",
+      "sha256": "0b0b3a73212fe5fa88d1ffe329eed9d32a7ec571eaf20889925b6023db041dcb",
+      "size": 20517
+    },
+    {
+      "id": "zilux2.home.playlists.hot",
+      "name": "热门歌单",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：聚合热门平台歌单，点开即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.playlistGroup:playlists"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "playlists",
+        "multi"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.hot-2.2.0.zplug",
+      "sha256": "6816465125f6f9b86e7f02e5b3dd34275afd324e728719ef6eec933d575d7e26",
+      "size": 20479
+    },
+    {
+      "id": "zilux2.home.playlists.netease",
+      "name": "网易云热门歌单",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取网易云热门歌单，点开即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.playlistGroup:netease"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "playlists",
+        "netease"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.netease-2.2.0.zplug",
+      "sha256": "5ea04bf995013dc1c23353427d0053bf84bfe195187844cb3cb203ec286544c1",
+      "size": 20507
+    },
+    {
+      "id": "zilux2.home.playlists.recommend",
+      "name": "每日推荐歌单",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：聚合多平台每日推荐歌单，点开即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.playlistGroup:recommend"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "playlists",
+        "multi"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.recommend-2.2.0.zplug",
+      "sha256": "d495033691bd9ef6af3d6d4a55b6c8cf535eed478b28a454dbeb9888627c8888",
+      "size": 20513
+    },
+    {
+      "id": "zilux2.home.provider.kugou",
+      "name": "酷狗推荐",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取酷狗推荐与热门歌单，点开歌单即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.provider:kugou"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "provider",
+        "kugou"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.provider.kugou-2.2.0.zplug",
+      "sha256": "a3d2751c013f807b9968c5f6458b322785fe498ff25fcf5d88c0df7f144cc174",
+      "size": 20519
+    },
+    {
+      "id": "zilux2.home.provider.netease",
+      "name": "网易云推荐",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取网易云推荐与热门歌单，点开歌单即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.provider:netease"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "provider",
+        "netease"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.provider.netease-2.2.0.zplug",
+      "sha256": "9bc97d7604677cb63ac0f04e366e4ab862f2d4fb79059f34544a1622dc2290fe",
+      "size": 20536
+    },
+    {
+      "id": "zilux2.home.provider.qq",
+      "name": "QQ 音乐推荐",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取 QQ 音乐推荐与热门歌单，点开歌单即可播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.provider:qq"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "provider",
+        "qq"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.provider.qq-2.2.0.zplug",
+      "sha256": "269ec7666e12dfcf88b28935b7d0f399b89fd6c7f4c8a975712500a732d02fad",
+      "size": 20524
+    },
+    {
+      "id": "zilux2.home.radar",
+      "name": "私人雷达",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：读取网易云私人雷达，点歌即播，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.radar"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "radar",
+        "netease"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.radar-2.2.0.zplug",
+      "sha256": "8e5cdafdd23fc141fc53516bf4f36be0108515c92ff8cb8147c602f85b094a16",
+      "size": 20485
+    },
+    {
+      "id": "zilux2.home.recent",
+      "name": "最近播放",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：合并本机播放记录与各平台最近播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.recent"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "recent",
+        "local"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.recent-2.2.0.zplug",
+      "sha256": "62f47eaae7d849dc4b3e436e225669cd2c065874d68e28a79d068baeb9a9e568",
+      "size": 20512
+    },
+    {
+      "id": "zilux2.home.soda",
+      "name": "汽水音乐",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：汽水今日推荐、听歌场景与无限漫游，三种入口均可直接播放，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.soda"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "soda"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.soda-2.2.0.zplug",
+      "sha256": "6a8bc347cbeb5ff6f05b5e5efbc3d21f90eba472b940cce1817fc34c3fde87f1",
+      "size": 20531
+    },
+    {
+      "id": "zilux2.home.today",
+      "name": "今日推荐",
+      "version": "2.2.0",
+      "author": "Zilux2",
+      "description": "独立首页插件：融合已登录平台的每日推荐，点歌即播，自带原版磁贴与简约主题。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.call",
+        "home.tile",
+        "ui.actions"
+      ],
+      "contributions": [
+        "home.tile.today"
+      ],
+      "tags": [
+        "home",
+        "tile",
+        "original-theme",
+        "minimal-theme",
+        "today",
+        "multi"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.today-2.2.0.zplug",
+      "sha256": "00b3bc5283c11212da8942a07718b662630a8728d7519a2e92a8ba2a10d398a5",
+      "size": 20482
+    },
+    {
+      "id": "zilux2.lyric.effect.am",
+      "name": "歌词效果 · AM样式",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "仿 Apple Music：左侧大封面、左对齐大字歌词、当前行弹簧放大、上下句虚化；逐词擦亮，当前词轻微上浮（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.am"
+      ],
+      "tags": [
+        "歌词效果",
+        "AM样式",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.am-1.2.0.zplug",
+      "sha256": "0bac7e4cb03a38133ecf7527c268c75b45b1f4c4eca64b72ac36cf7df376c82d",
+      "size": 27809
+    },
+    {
+      "id": "zilux2.lyric.effect.candy",
+      "name": "歌词效果 · 糖果飞行",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "糖衣字逐词弹出，镜头在分层画面间穿越、下落与翻转，可跟随封面配色。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.candy"
+      ],
+      "tags": [
+        "歌词效果",
+        "糖果飞行",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.candy-1.2.0.zplug",
+      "sha256": "d02b93a966c38dcf54235775a4e41f42e137be40641becd940347796c2ccf8df",
+      "size": 3544
+    },
+    {
+      "id": "zilux2.lyric.effect.flow",
+      "name": "歌词效果 · 拼合",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "按句分镜排版、镜头连续推移，歌词逐字入场；网点几何底纹配反色大字，强节奏的歌最带感（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.flow"
+      ],
+      "tags": [
+        "歌词效果",
+        "拼合",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.flow-1.2.0.zplug",
+      "sha256": "b11fd2e1a7367917f0f311b2b8ac17c6fb1ac1d595ee89dee89b0a59e34dfb59",
+      "size": 7296
+    },
+    {
+      "id": "zilux2.lyric.effect.huayu",
+      "name": "歌词效果 · 话语",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "把每句歌词拆成聊天气泡，镜头跟着当前句推进，背景随封面染色；到「快捷设置 → 话语设置」可调气泡、字体与运镜（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.huayu"
+      ],
+      "tags": [
+        "歌词效果",
+        "话语",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.huayu-1.2.0.zplug",
+      "sha256": "471844c640cd022c843728c48121b7d65316cc14578511aed2f79a505c1fd744",
+      "size": 28139
+    },
+    {
+      "id": "zilux2.lyric.effect.inkflight",
+      "name": "歌词效果 · 浮光手迹",
+      "version": "1.8.0",
+      "author": "Zilux2",
+      "description": "银字逐个翻面，红线绕字、斜切、断开，还会盘香、编辫、穿针、飞白、星屑、书签、惊雷、取景与引路。镜头沿歌声穿行，选「线条引导」时顺着红线跟拍；弧光扫过时切换暗夜与纸白。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.inkflight"
+      ],
+      "tags": [
+        "歌词效果",
+        "浮光手迹",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.inkflight-1.8.0.zplug",
+      "sha256": "e4689f934aff54bccbad1b78fa8e137d93e811f8f8d989365f20d51e4774f16b",
+      "size": 5915
+    },
+    {
+      "id": "zilux2.lyric.effect.kinetic",
+      "name": "歌词效果 · 跃格",
+      "version": "1.10.0",
+      "author": "Zilux2",
+      "description": "文字沿着色带、弧线和阶梯排列，镜头从一个几何图形拉远，再穿入下一句。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.kinetic"
+      ],
+      "tags": [
+        "歌词效果",
+        "跃格",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.kinetic-1.10.0.zplug",
+      "sha256": "0aa7708db5f50b46cb0bdcd235e1ad1dcdc1b64d49100b5d5dc63cb36d685268",
+      "size": 3050
+    },
+    {
+      "id": "zilux2.lyric.effect.moonfall",
+      "name": "歌词效果 · 月落星阶",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "沿螺旋金阶向前推进或向后拉远，月相渐变，歌词随阶梯起伏。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.moonfall"
+      ],
+      "tags": [
+        "歌词效果",
+        "月落星阶",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.moonfall-1.2.0.zplug",
+      "sha256": "925b0e93fa638395ba7d8355479e07124c1910da091763ed1ab7914395215d50",
+      "size": 3685
+    },
+    {
+      "id": "zilux2.lyric.effect.overlap",
+      "name": "歌词效果 · 重合",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "逐字运镜，上一句留在画面中，隔一句再退出（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.overlap"
+      ],
+      "tags": [
+        "歌词效果",
+        "重合",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.overlap-1.2.0.zplug",
+      "sha256": "547ff393ccd7baa7fb7eea83365a04f2642fc4c92780acb9364b57138fc90af6",
+      "size": 1620
+    },
+    {
+      "id": "zilux2.lyric.effect.pixel",
+      "name": "歌词效果 · 像素旅途",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "和围巾小狐一起踩过歌词，在落日海港、森林与星河间穿行。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.pixel"
+      ],
+      "tags": [
+        "歌词效果",
+        "像素旅途",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.pixel-1.2.0.zplug",
+      "sha256": "bb67a716e8aa42e8335ffb0d6c5c0dac0e033ae4f0e4340ac13ed709a8a3a148",
+      "size": 3028
+    },
+    {
+      "id": "zilux2.lyric.effect.room",
+      "name": "歌词效果 · 房间",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "薄荷绿纵深 + 长条地毯：每句歌词拆成词散落在前方空间里，镜头跟着正在唱的那句推进；到「快捷设置 → 房间设置」可细调歌词风格、颜色与离散度（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.room"
+      ],
+      "tags": [
+        "歌词效果",
+        "房间",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.room-1.2.0.zplug",
+      "sha256": "6ed887dce0098ac564032e7f5815ba1e054af0c32851cc2a9d8887aba0aa4974",
+      "size": 22947
+    },
+    {
+      "id": "zilux2.lyric.effect.sakura",
+      "name": "歌词效果 · 樱川放映局",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "让歌词亮在樱川旧町的招牌上。可切换影院、河岸和书屋，调节镜头远近与昼夜光影。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.sakura"
+      ],
+      "tags": [
+        "歌词效果",
+        "樱川放映局",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.sakura-1.2.0.zplug",
+      "sha256": "d4cf63e7a0d160e63be51cf90d3d2b8c605e4ff78bb06d55940991797ab12d4f",
+      "size": 7269
+    },
+    {
+      "id": "zilux2.lyric.effect.sandglint",
+      "name": "歌词效果 · 流麻闪粉",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "歌词随歌声逐词浮现，唱完后化成彩色闪粉，随颜料缓缓流动。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.sandglint"
+      ],
+      "tags": [
+        "歌词效果",
+        "流麻闪粉",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.sandglint-1.2.0.zplug",
+      "sha256": "b3b1d8cc63ca14d9affdaf0c681266df64e05c4e64b8b0847772f5add72aa3f9",
+      "size": 4479
+    },
+    {
+      "id": "zilux2.lyric.effect.signal",
+      "name": "歌词效果 · 失真频道",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "歌词在弧面电视上接力点亮，镜头绕到背面站台时，整句汇入主屏。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.signal"
+      ],
+      "tags": [
+        "歌词效果",
+        "失真频道",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.signal-1.2.0.zplug",
+      "sha256": "8826e1fd66167e4e6d689e1dd2f7937a4ac8221206fc94712ce59954aa14a27e",
+      "size": 3401
+    },
+    {
+      "id": "zilux2.lyric.effect.text",
+      "name": "歌词效果 · 纯字",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "发光大字、关键字自动染色、逐字点亮；到「文字设置」里还能加背景光柱与雾（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.text"
+      ],
+      "tags": [
+        "歌词效果",
+        "纯字",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.text-1.2.0.zplug",
+      "sha256": "cbf4435ea8af93c6f6de5e5b25700441eb12d4ab95bd3532455a56acc88c703e",
+      "size": 122381
+    },
+    {
+      "id": "zilux2.lyric.effect.vinyl",
+      "name": "歌词效果 · 唱片",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "暖褐聆听室 + 33⅓ 转黑胶 + 黄铜唱臂：歌词压在唱片下方逐词点亮，暂停时唱片渐停、唱臂抬起；到「快捷设置 → 唱片设置」可细调盘面、唱臂与歌词样式（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.vinyl"
+      ],
+      "tags": [
+        "歌词效果",
+        "唱片",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.vinyl-1.2.0.zplug",
+      "sha256": "7a04557102c2aa65c7774eaca3e28193ba10d80a5207320585da06e6c6872989",
+      "size": 21074
+    },
+    {
+      "id": "zilux2.lyric.effect.wenflash",
+      "name": "歌词效果 · 文闪",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "逐字落位，旧句停留后散开（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.wenflash"
+      ],
+      "tags": [
+        "歌词效果",
+        "文闪",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.wenflash-1.2.0.zplug",
+      "sha256": "480c8d6e653a16f60da59b7cdfd0f78ec549e3694119147550dbb1b6792ae7f2",
+      "size": 19763
+    },
+    {
+      "id": "zilux2.lyric.effect.zhaixing",
+      "name": "歌词效果 · 摘星",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "从银心涌出的星尘沿旋臂聚成歌词。拖动环视，滚轮缩放，右键拖动平移，双击复位。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.zhaixing"
+      ],
+      "tags": [
+        "歌词效果",
+        "摘星",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.zhaixing-1.2.0.zplug",
+      "sha256": "4914b1e602c36d657308ff76b4b1de78654e876aba6147808dd669106bc9e505",
+      "size": 2862
+    },
+    {
+      "id": "zilux2.lyric.effect.zhiye",
+      "name": "歌词效果 · 零散",
+      "version": "1.2.0",
+      "author": "Zilux2",
+      "description": "零散：整页散着歌词里的字，各有字体与飘移速度；唱到哪一句，这句要用的字就从散字里被找出来飞到一起拼成整句，唱完再散开（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "lyric.effect"
+      ],
+      "contributions": [
+        "lyric.effect.zhiye"
+      ],
+      "tags": [
+        "歌词效果",
+        "零散",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.zhiye-1.2.0.zplug",
+      "sha256": "2f897de0700c28dda649343a9c7f05a477eab02f305af5c2d192aaf0d539560a",
+      "size": 25721
+    },
+    {
+      "id": "zilux2.platform.kugou",
+      "name": "酷狗音乐平台",
+      "version": "1.5.0",
+      "author": "Zilux2",
+      "description": "酷狗音乐平台插件：声明登录方式与收藏、歌单、每日推荐、最近播放等平台接口，账号凭据由宿主隔离保存。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.login",
+        "platform.api",
+        "platform.provide",
+        "platform.call"
+      ],
+      "contributions": [
+        "platform.login.kugou",
+        "platform.api.kugou"
+      ],
+      "tags": [
+        "platform",
+        "music",
+        "kugou"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.kugou-1.5.0.zplug",
+      "sha256": "b70da470e71b1cebf681e46ae252aedd07ba634d24e17e1b482b01ac61842b8c",
+      "size": 6836
+    },
+    {
+      "id": "zilux2.platform.local",
+      "name": "本地曲库平台",
+      "version": "1.5.0",
+      "author": "Zilux2",
+      "description": "本地曲库平台插件：无需登录，声明本机与各平台合并后的最近播放接口，供首页「最近播放」磁贴调用。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.login",
+        "platform.api",
+        "platform.provide"
+      ],
+      "contributions": [
+        "platform.login.local",
+        "platform.api.local"
+      ],
+      "tags": [
+        "platform",
+        "music",
+        "local"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.local-1.5.0.zplug",
+      "sha256": "8b3ebb6b92b85a6e27a008f8f8545d3500b88b9f57a1feec2c380b7dac7ebe97",
+      "size": 1280
+    },
+    {
+      "id": "zilux2.platform.netease",
+      "name": "网易云音乐平台",
+      "version": "1.5.0",
+      "author": "Zilux2",
+      "description": "网易云音乐平台插件：声明登录方式与收藏、歌单、每日推荐、最近播放等平台接口，账号凭据由宿主隔离保存。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.login",
+        "platform.api",
+        "platform.provide",
+        "platform.call"
+      ],
+      "contributions": [
+        "platform.login.netease",
+        "platform.api.netease"
+      ],
+      "tags": [
+        "platform",
+        "music",
+        "netease"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.netease-1.5.0.zplug",
+      "sha256": "e76aa7960a7f5320bc68d6f8c5a71aa4d6bfddfe188f40660fc9055b0ef39ba3",
+      "size": 6767
+    },
+    {
+      "id": "zilux2.platform.qq",
+      "name": "QQ 音乐平台",
+      "version": "1.5.0",
+      "author": "Zilux2",
+      "description": "QQ 音乐平台插件：声明登录方式与收藏、歌单、每日推荐、猜你喜欢等平台接口，账号凭据由宿主隔离保存。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.login",
+        "platform.api",
+        "platform.provide",
+        "platform.call"
+      ],
+      "contributions": [
+        "platform.login.qq",
+        "platform.api.qq"
+      ],
+      "tags": [
+        "platform",
+        "music",
+        "qq"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.qq-1.5.0.zplug",
+      "sha256": "f2bfa278566bfef4e8486aa3430d27abe2fbc31cbfe86dd35de30cd1eed76f23",
+      "size": 6706
+    },
+    {
+      "id": "zilux2.platform.soda",
+      "name": "汽水音乐平台",
+      "version": "1.5.0",
+      "author": "Zilux2",
+      "description": "汽水音乐平台插件：声明登录方式与收藏、歌单、每日推荐等平台接口，账号凭据由宿主隔离保存。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "platform.login",
+        "platform.api",
+        "platform.provide",
+        "platform.call"
+      ],
+      "contributions": [
+        "platform.login.soda",
+        "platform.api.soda"
+      ],
+      "tags": [
+        "platform",
+        "music",
+        "soda"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.soda-1.5.0.zplug",
+      "sha256": "4975b751e2ff1b8e7f3472120cfd640d0192d0bbd0fe558a66dd5d1e5ab6fde9",
+      "size": 6626
+    },
+    {
+      "id": "zilux2.remote",
+      "name": "手机遥控",
+      "version": "1.0.0",
+      "author": "Zilux2",
+      "description": "用同一局域网里的手机浏览器控制播放、队列、搜索与歌词；插件自带「设置 → 手机遥控」页（开关、控制链接、端口与运行状态），停用或卸载后宿主立即停止监听。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "feature.remote",
+        "plugin.settings"
+      ],
+      "contributions": [
+        "feature.remote"
+      ],
+      "tags": [
+        "遥控",
+        "手机",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.remote-1.0.0.zplug",
+      "sha256": "78f2f906e3285fb7ec3d078628e94962a8177a9bf278baf1db5434cd3dc450bd",
+      "size": 2707
+    },
+    {
+      "id": "zilux2.wallpaper",
+      "name": "动态壁纸",
+      "version": "2.0.0",
+      "author": "Zilux2",
+      "description": "动态壁纸：壁纸素材库、页面底图壁纸层、画布与性能设置、外观联动的壁纸预设，以及把图片/视频铺到 Windows 真实桌面的桌面层。插件自带导航栏「动态壁纸」整页与「设置 → 动态壁纸」页；停用或卸载后整套功能消失。",
+      "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+      "license": "AGPL-3.0-only",
+      "apiVersion": 1,
+      "permissions": [
+        "feature.wallpaper",
+        "desktop.wallpaper",
+        "ui.rail",
+        "plugin.settings",
+        "ui.actions"
+      ],
+      "contributions": [
+        "feature.wallpaper",
+        "wallpaper.desktop",
+        "ui.rail.wallpapers"
+      ],
+      "tags": [
+        "动态壁纸",
+        "桌面",
+        "官方"
+      ],
+      "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.wallpaper-2.0.0.zplug",
+      "sha256": "d8dc48ed79eba09f5e9355415869774f8f8f8e2eaebe151a08e1c4ea91c4aa88",
+      "size": 36107
     }
   ]
 }

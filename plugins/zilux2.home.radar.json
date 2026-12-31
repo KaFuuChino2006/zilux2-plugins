@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.radar",
+  "name": "私人雷达",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取网易云私人雷达，点歌即播，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.radar"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "radar",
+    "netease"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.radar-2.2.0.zplug",
+  "sha256": "8e5cdafdd23fc141fc53516bf4f36be0108515c92ff8cb8147c602f85b094a16",
+  "size": 20485
+}

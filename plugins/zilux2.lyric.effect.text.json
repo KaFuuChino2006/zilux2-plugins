@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.text",
+  "name": "歌词效果 · 纯字",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "发光大字、关键字自动染色、逐字点亮；到「文字设置」里还能加背景光柱与雾（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.text"
+  ],
+  "tags": [
+    "歌词效果",
+    "纯字",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.text-1.2.0.zplug",
+  "sha256": "cbf4435ea8af93c6f6de5e5b25700441eb12d4ab95bd3532455a56acc88c703e",
+  "size": 122381
+}

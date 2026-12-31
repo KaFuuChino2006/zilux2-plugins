@@ -1,0 +1,28 @@
+{
+  "id": "zilux2.platform.netease",
+  "name": "网易云音乐平台",
+  "version": "1.5.0",
+  "author": "Zilux2",
+  "description": "网易云音乐平台插件：声明登录方式与收藏、歌单、每日推荐、最近播放等平台接口，账号凭据由宿主隔离保存。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.login",
+    "platform.api",
+    "platform.provide",
+    "platform.call"
+  ],
+  "contributions": [
+    "platform.login.netease",
+    "platform.api.netease"
+  ],
+  "tags": [
+    "platform",
+    "music",
+    "netease"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.netease-1.5.0.zplug",
+  "sha256": "e76aa7960a7f5320bc68d6f8c5a71aa4d6bfddfe188f40660fc9055b0ef39ba3",
+  "size": 6767
+}

@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.playlists.hot",
+  "name": "热门歌单",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：聚合热门平台歌单，点开即可播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.playlistGroup:playlists"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "playlists",
+    "multi"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.playlists.hot-2.2.0.zplug",
+  "sha256": "6816465125f6f9b86e7f02e5b3dd34275afd324e728719ef6eec933d575d7e26",
+  "size": 20479
+}

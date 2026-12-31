@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.kinetic",
+  "name": "歌词效果 · 跃格",
+  "version": "1.10.0",
+  "author": "Zilux2",
+  "description": "文字沿着色带、弧线和阶梯排列，镜头从一个几何图形拉远，再穿入下一句。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.kinetic"
+  ],
+  "tags": [
+    "歌词效果",
+    "跃格",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.kinetic-1.10.0.zplug",
+  "sha256": "0aa7708db5f50b46cb0bdcd235e1ad1dcdc1b64d49100b5d5dc63cb36d685268",
+  "size": 3050
+}

@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.today",
+  "name": "今日推荐",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：融合已登录平台的每日推荐，点歌即播，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.today"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "today",
+    "multi"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.today-2.2.0.zplug",
+  "sha256": "00b3bc5283c11212da8942a07718b662630a8728d7519a2e92a8ba2a10d398a5",
+  "size": 20482
+}

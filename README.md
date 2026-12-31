@@ -12,11 +12,17 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 | `index.json` | 插件商店索引，由脚本聚合生成，客户端只读这个文件 |
 | `plugins/<插件 id>.json` | 每个插件一份条目；作者通过 Pull Request 新增或更新自己的文件 |
 | `plugins/com.zilux2.sample.hello.json` | 官方示例插件条目（`packages/` 中附带 `.zplug` 包） |
-| `packages/` | 可选的插件包存放处；示例插件直接由 raw 地址分发 |
+| `packages/` | 插件包存放处：随程序分发的官方 `.zplug` 与官方示例直接由 raw 地址分发 |
 | `examples/plugin-entry.json` | 条目示例（不参与聚合） |
 | `examples/plugin-package/` | 示例插件的包内文件：`plugin.json` 与面板入口 `index.html` |
 | `schema/index.schema.json` | `index.json` 的 JSON Schema |
 | `scripts/build-index.mjs` | 聚合与校验脚本（Node 20，无第三方依赖） |
+
+## 官方插件
+
+商店同时收录随 Zilux2 安装包分发的官方插件：5 个音乐平台、14 个首页内容、18 个启用的歌词效果与 4 个功能插件（投送、桌面胶囊、手机遥控、动态壁纸）。它们使用保留的 `zilux2.*` id、`runtime: "web"` 与插件入口 `entry.js`（动态壁纸另有桌面场景 `entry` 和主页面模块 `webEntry`），由宿主以受信任的官方运行时加载。
+
+官方条目由维护者从该版本构建出的 `dist/plugins/zilux2.*.zplug` 生成：包本体提交到 `packages/<id>-<version>.zplug`，条目中的 `download` 必须是 `https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/<id>-<version>.zplug`，`sha256` 与 `size` 必须与仓库内包逐字节一致。客户端只信任官方仓库固定路径下的 `zilux2.*` 条目；其他地址即使自称官方 id 也会被跳过。官方插件的源码、版本与许可随 [Zilux2 主仓库](https://github.com/KaFuuChino2006/Zilux2)。
 
 ## 提交插件
 
@@ -27,13 +33,15 @@ Zilux2 插件生态的公共仓库：**所有插件在这里提交**，Zilux2 �
 
 要求：
 
-- 插件 id 使用反向域名风格（如 `com.example.lyric-rain`），与文件名一致，全局唯一；`zilux2.` 前缀保留给内置插件；
+- 第三方插件 id 使用反向域名风格（如 `com.example.lyric-rain`），与文件名一致，全局唯一；`zilux2.` 前缀保留给由主仓库构建的官方插件；
 - 每个条目必须提供确切的 `download` 地址与 `sha256`，客户端下载后会校验摘要；
 - 更新插件：修改同名 JSON 中的 `version`、`download`、`sha256` 并提 PR；
 - 下架插件：删除对应 JSON 或提 Issue；
 - 插件不得包含恶意代码，需遵守主程序许可证与适用法律。
 
-## 插件包格式（`.zplug`）
+## 第三方沙箱插件包格式（`.zplug`）
+
+以下格式与 SDK 用于社区及第三方沙箱插件；`zilux2.*` 官方插件由主机受信任运行时装载，不经过该沙箱。客户端市场同时展示两类插件，依据官方保留 id 与固定下载路径区分运行方式。
 
 `.zplug` 是一个 ZIP 压缩包（上限 20 MB；解压后 ≤ 10 MB、≤ 500 个文件、单文件 ≤ 5 MB），禁
 止符号链接与 `..`/绝对路径。包根目录必须包含 `plugin.json`（也兼容 `manifest.json`）：

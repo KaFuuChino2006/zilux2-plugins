@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.sakura",
+  "name": "歌词效果 · 樱川放映局",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "让歌词亮在樱川旧町的招牌上。可切换影院、河岸和书屋，调节镜头远近与昼夜光影。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.sakura"
+  ],
+  "tags": [
+    "歌词效果",
+    "樱川放映局",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.sakura-1.2.0.zplug",
+  "sha256": "d4cf63e7a0d160e63be51cf90d3d2b8c605e4ff78bb06d55940991797ab12d4f",
+  "size": 7269
+}

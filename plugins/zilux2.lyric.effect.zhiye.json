@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.zhiye",
+  "name": "歌词效果 · 零散",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "零散：整页散着歌词里的字，各有字体与飘移速度；唱到哪一句，这句要用的字就从散字里被找出来飞到一起拼成整句，唱完再散开（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.zhiye"
+  ],
+  "tags": [
+    "歌词效果",
+    "零散",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.zhiye-1.2.0.zplug",
+  "sha256": "2f897de0700c28dda649343a9c7f05a477eab02f305af5c2d192aaf0d539560a",
+  "size": 25721
+}

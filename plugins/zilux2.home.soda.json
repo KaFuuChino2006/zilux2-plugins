@@ -1,0 +1,28 @@
+{
+  "id": "zilux2.home.soda",
+  "name": "汽水音乐",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：汽水今日推荐、听歌场景与无限漫游，三种入口均可直接播放，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.soda"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "soda"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.soda-2.2.0.zplug",
+  "sha256": "6a8bc347cbeb5ff6f05b5e5efbc3d21f90eba472b940cce1817fc34c3fde87f1",
+  "size": 20531
+}

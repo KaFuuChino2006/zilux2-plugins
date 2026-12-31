@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.huayu",
+  "name": "歌词效果 · 话语",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "把每句歌词拆成聊天气泡，镜头跟着当前句推进，背景随封面染色；到「快捷设置 → 话语设置」可调气泡、字体与运镜（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.huayu"
+  ],
+  "tags": [
+    "歌词效果",
+    "话语",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.huayu-1.2.0.zplug",
+  "sha256": "471844c640cd022c843728c48121b7d65316cc14578511aed2f79a505c1fd744",
+  "size": 28139
+}

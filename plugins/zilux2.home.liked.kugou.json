@@ -1,0 +1,29 @@
+{
+  "id": "zilux2.home.liked.kugou",
+  "name": "酷狗收藏",
+  "version": "2.2.0",
+  "author": "Zilux2",
+  "description": "独立首页插件：读取酷狗音乐「我喜欢的音乐」，支持播放全部，自带原版磁贴与简约主题。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.call",
+    "home.tile",
+    "ui.actions"
+  ],
+  "contributions": [
+    "home.tile.collection:kugou"
+  ],
+  "tags": [
+    "home",
+    "tile",
+    "original-theme",
+    "minimal-theme",
+    "liked",
+    "kugou"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.home.liked.kugou-2.2.0.zplug",
+  "sha256": "bbb8b20154438baa61e4516a4cecc8bd6acb525d56dd2d7d71cc7d9e1811360b",
+  "size": 20525
+}

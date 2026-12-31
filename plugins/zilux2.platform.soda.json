@@ -1,0 +1,28 @@
+{
+  "id": "zilux2.platform.soda",
+  "name": "汽水音乐平台",
+  "version": "1.5.0",
+  "author": "Zilux2",
+  "description": "汽水音乐平台插件：声明登录方式与收藏、歌单、每日推荐等平台接口，账号凭据由宿主隔离保存。",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "platform.login",
+    "platform.api",
+    "platform.provide",
+    "platform.call"
+  ],
+  "contributions": [
+    "platform.login.soda",
+    "platform.api.soda"
+  ],
+  "tags": [
+    "platform",
+    "music",
+    "soda"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.platform.soda-1.5.0.zplug",
+  "sha256": "4975b751e2ff1b8e7f3472120cfd640d0192d0bbd0fe558a66dd5d1e5ab6fde9",
+  "size": 6626
+}

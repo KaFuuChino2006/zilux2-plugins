@@ -1,0 +1,24 @@
+{
+  "id": "zilux2.lyric.effect.pixel",
+  "name": "歌词效果 · 像素旅途",
+  "version": "1.2.0",
+  "author": "Zilux2",
+  "description": "和围巾小狐一起踩过歌词，在落日海港、森林与星河间穿行。（独立歌词播放效果插件，自带效果实现与设置面板，按需安装；卸载后不会出现在播放效果菜单中。）",
+  "homepage": "https://github.com/KaFuuChino2006/Zilux2",
+  "license": "AGPL-3.0-only",
+  "apiVersion": 1,
+  "permissions": [
+    "lyric.effect"
+  ],
+  "contributions": [
+    "lyric.effect.pixel"
+  ],
+  "tags": [
+    "歌词效果",
+    "像素旅途",
+    "官方"
+  ],
+  "download": "https://raw.githubusercontent.com/KaFuuChino2006/zilux2-plugins/main/packages/zilux2.lyric.effect.pixel-1.2.0.zplug",
+  "sha256": "bb67a716e8aa42e8335ffb0d6c5c0dac0e033ae4f0e4340ac13ed709a8a3a148",
+  "size": 3028
+}
